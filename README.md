@@ -4,7 +4,7 @@
 </p>
 
 
-# ComfyUI-Bao-stem-fission
+# ComfyUI-Bao-stem-fission v0.1
 
 Porting to **ComfyUI** of the original **Meta Stem Fission**, 
 
