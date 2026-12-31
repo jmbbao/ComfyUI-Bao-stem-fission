@@ -6,26 +6,47 @@
 
 # ComfyUI-Bao-stem-fission
 
-Custom nodes for **ComfyUI** based on **Meta Stem Fission**, providing 100% of the original project's functionality: 4-stem music source separation (`vocals`, `drums`, `bass`, `other`), vocal dereverberation (`dereverb-v1-Large`), modular model loading, lossless 32-bit float WAV saving without clipping, batch file processing from disk, stem mixing/recombination, and `.pt` to `.safetensors` / INT8 ConvRot conversion.
+Porting to **ComfyUI** of the original **Meta Stem Fission**, 
+
+https://github.com/facebookresearch/stem-fission
+
+providing 100% of the original project's functionality: 
+
+- 4-stem music source separation (`vocals`, `drums`, `bass`, `other`)
+- mixing/recombination
+- vocal dereverberation (`dereverb-v1-Large`)
+- lossless 32-bit float WAV saving without clipping
+- batch file processing from disk
+- modular model loading
+- .pt to .safetensors conversion (int8_convrot optional)
 
 ---
 
 ## Installation
 
 1. Copy or clone the `ComfyUI-Bao-stem-fission` folder into `ComfyUI/custom_nodes/`:
+
    ```bash
    ComfyUI/custom_nodes/ComfyUI-Bao-stem-fission/
    ```
-2. Install the dependencies into your ComfyUI Python environment (`torch` and `torchaudio` are usually already installed):
+   
+2. Install the dependencies in your ComfyUI Python environment (these are `torch` and `torchaudio`, which you likely already have installed, so I recommend trying it without performing this step):
+
    ```bash
    pip install -r ComfyUI/custom_nodes/ComfyUI-Bao-stem-fission/requirements.txt
    ```
+   
    *(Optional)* To decode MP3/FLAC files via TorchCodec in the batch processing node:
+   
    ```bash
    pip install torchcodec
    ```
+   
    *(WAV files work natively with no extra dependencies, and `torchaudio` acts as an automatic fallback for other audio formats.)*
-3. Restart ComfyUI. All nodes will appear under the **`audio/Stem Fission`** category.
+   
+3. Restart ComfyUI. All nodes will appear under the **`audio/Stem Fission`** category. You can also double-click on the workflow screen, enter "Stem" into the search bar, and you will see all the nodes.
+
+4. In the /workflow folder on the node, there is a file containing several workflows.
 
 ---
 
@@ -90,18 +111,13 @@ The optional `custom_passes` and `custom_overlap` inputs (when `> 0`) override t
 
 ## Model Weights
 
-Original `.pt` weights are downloaded automatically from [Hugging Face (`facebook/stem-fission`)](https://huggingface.co/facebook/stem-fission) only when you select a `(.pt)` model that is not yet on disk, with SHA256 hash verification.
+Original `.pt` weights are downloaded automatically from [Hugging Face (`facebook/stem-fission`)](https://huggingface.co/facebook/stem-fission) only when you select a `(.pt)` model that is not yet on /models/stem_fission, with SHA256 hash verification.
 
 - **Model selector (`.pt`, `.safetensors`, and `-int8_convrot.safetensors`):**
   - On a fresh install, the selector shows the 3 default models labeled with `(.pt)`: `v1-Large (.pt)`, `v1-Small (.pt)`, and `dereverb-v1-Large (.pt)`.
   - Once you convert models to `.safetensors` or `-int8_convrot.safetensors` (and refresh ComfyUI with `R`), those local variants automatically appear alongside the default `.pt` entries.
   - If you delete the `.pt` files and select a `(.safetensors)` or `(-int8_convrot.safetensors)` variant, the node loads only your local files and **never downloads any `.pt` file again**. A `.pt` download will only occur if you explicitly select a `(.pt)` entry.
-- **`extra_model_paths.yaml` support:** If you use `ComfyUI/extra_model_paths.yaml` (or pass `--extra-model-paths-config`), the nodes respect it automatically and store weights in your external models folder (`<external_models_dir>/stem_fission/`) instead of `ComfyUI/models/`. You can also specify a custom path explicitly by adding `stem_fission:` to your `extra_model_paths.yaml`:
-  ```yaml
-  comfyui:
-    base_path: /path/to/your/models
-    stem_fission: stem_fission/
-  ```
+- **`extra_model_paths.yaml` support:** If you use `ComfyUI/extra_model_paths.yaml` the models will be downloaded to the /models folder indicated in the yaml file
 - **Default folder (when `extra_model_paths.yaml` is not present):** `ComfyUI/models/stem_fission/`
 - **Use PyTorch cache (`~/.cache/torch/hub/checkpoints`):** enter `torch_hub` in `weights_dir`.
 - **Optional manual download:**
@@ -113,5 +129,5 @@ Original `.pt` weights are downloaded automatically from [Hugging Face (`faceboo
 
 ## Licenses & Credits
 
-Based on [Meta Stem Fission](https://github.com/facebookresearch/stem-fission) under the **MIT** license (`LICENSE`). Audio encoder weights are derived from [PupuM2D](https://github.com/sizigi/PupuM2D) under the **MIT** license (`LICENSE_PupuM2D`).
+Implemented using: [Meta Stem Fission](https://github.com/facebookresearch/stem-fission) under the **MIT** license (`LICENSE`). Audio encoder weights are derived from [PupuM2D](https://github.com/sizigi/PupuM2D) under the **MIT** license (`LICENSE_PupuM2D`).
 
